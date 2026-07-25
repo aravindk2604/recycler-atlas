@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecyclerAtlas — Find real plastic &amp; waste recyclers in India</title>
+<meta name="description" content="A free, community-maintained directory of plastic and dry-waste recyclers across India, listed state by state. Not an official government service.">
+<meta name="theme-color" content="#1F6E5C">
+
+<meta property="og:title" content="RecyclerAtlas — Find real plastic &amp; waste recyclers in India">
+<meta property="og:description" content="A free, community-maintained directory of verified recyclers across India, listed state by state.">
+<meta property="og:type" content="website">
+
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 4 L40 13 V35 L24 44 L8 35 V13 Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M24 15 L31 19.5 V28.5 L24 33 L17 28.5 V19.5 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity="0.55"/>
+        </svg>
+      </span>
+      <span class="brand-name">RecyclerAtlas</span>
+    </a>
+    <nav class="header-nav">
+      <a href="#states">Browse states</a>
+      <a href="#directory">Directory</a>
+      <a href="#contribute">Contribute</a>
+      <a class="github-link" href="https://github.com/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>Source on GitHub</span>
+      </a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="header-nav-mobile" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Community directory · India</p>
+        <h1>Find someone who&rsquo;ll actually<br> take your <span class="ink-underline">waste</span>.</h1>
+        <p class="hero-sub">A free, crowd-compiled list of plastic and dry-waste recyclers, collectors and kabadiwalas — organised state by state, so you can send your waste to a real person instead of a landfill.</p>
+        <div class="hero-actions">
+          <a href="#states" class="btn btn-primary">Browse by state</a>
+          <a href="#directory" class="btn btn-ghost">Search the full list</a>
+        </div>
+        <p class="hero-note">⚠ Independent, volunteer-run project. Not a government service — please verify details directly with each recycler.</p>
+      </div>
+      <div class="hero-stats" aria-label="Directory statistics">
+        <div class="stat">
+          <span class="stat-num" data-count="states">0</span>
+          <span class="stat-label">states &amp; UTs<br>covered</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="recyclers">0</span>
+          <span class="stat-label">recyclers &amp;<br>collectors listed</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="materials">0</span>
+          <span class="stat-label">material types<br>tracked</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-it-works">
+    <div class="wrap how-grid">
+      <div class="how-step">
+        <span class="how-num">01</span>
+        <h3>Find your state</h3>
+        <p>Tap a state below, or search the full directory by name, city or material.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-num">02</span>
+        <h3>Check what they take</h3>
+        <p>Each listing shows what materials a recycler accepts, and how to reach them.</p>
+      </div>
+      <div class="how-step">
+        <span class="how-num">03</span>
+        <h3>Confirm, then send</h3>
+        <p>Contact them first to confirm they're accepting waste right now — capacity changes often.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="states-section" id="states">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Browse by state</h2>
+        <p>Card size reflects how many recyclers are currently listed for that state.</p>
+      </div>
+      <div class="state-grid" id="stateGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="directory-section" id="directory">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Search the directory</h2>
+        <p>Filter by state or material, or search by name / city / handle.</p>
+      </div>
+
+      <div class="filter-bar" role="search">
+        <div class="filter-field search-field">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M14 14L18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="text" id="searchInput" placeholder="Search by name, city or handle…" aria-label="Search recyclers">
+        </div>
+        <div class="filter-field">
+          <label for="stateSelect">State</label>
+          <select id="stateSelect">
+            <option value="">All states</option>
+          </select>
+        </div>
+        <div class="filter-field">
+          <label for="materialSelect">Accepts</label>
+          <select id="materialSelect">
+            <option value="">Any material</option>
+          </select>
+        </div>
+        <button class="btn btn-ghost btn-small" id="clearFilters" type="button">Clear</button>
+      </div>
+
+      <p class="results-meta" id="resultsMeta" aria-live="polite"></p>
+
+      <div class="results-grid" id="resultsGrid"></div>
+      <p class="empty-state" id="emptyState" hidden>No recyclers match those filters yet. Try clearing a filter — or <a href="#contribute">add one you know</a>.</p>
+    </div>
+  </section>
+
+  <section class="contribute" id="contribute">
+    <div class="wrap contribute-grid">
+      <div>
+        <h2>Know a recycler who should be on this list?</h2>
+        <p>This directory lives in a public GitHub repository. Anyone can open a pull request to add, correct or remove a listing — no coding required, just edit one CSV file.</p>
+      </div>
+      <a class="btn btn-primary" href="https://github.com/" target="_blank" rel="noopener">Suggest an addition on GitHub →</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <p class="footer-disclaimer">⚠ Independent, volunteer-maintained directory. Not an official government website. Information is community-sourced and may be outdated — always verify with the recycler before sending waste. Before approaching specialised recyclers, consider giving dry waste to your local raddiwala first.</p>
+    <div class="footer-links">
+      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+      <a href="#contribute">Contribute</a>
+      <a href="#top">Back to top</a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

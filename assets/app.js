@@ -189,13 +189,14 @@ function buildPriceDashboard() {
   if (!grid || !chart) return;
 
   // Price cards
+  const globalMax = Math.max(...SCRAP_PRICES.map(p => p.max));
   grid.innerHTML = SCRAP_PRICES.map(p => `
     <div class="price-card" data-cat="${p.cat}">
       <span class="price-icon" aria-hidden="true">${p.icon}</span>
       <span class="price-mat">${esc(p.material)}</span>
       <span class="price-range" style="color:${CAT_COLORS[p.cat]}">₹${p.min}–${p.max}<span class="price-unit">/${p.unit}</span></span>
       <div class="price-bar-mini">
-        <div class="price-bar-fill" style="background:${CAT_COLORS[p.cat]};width:${Math.round((p.max/520)*100)}%"></div>
+        <div class="price-bar-fill" style="background:${CAT_COLORS[p.cat]};width:${Math.round((p.max/globalMax)*100)}%"></div>
       </div>
     </div>
   `).join("");
@@ -208,8 +209,8 @@ function buildPriceDashboard() {
     return `<div class="bar-group">
       <div class="bar-col">
         <div class="bar-stack" title="${p.material}: ₹${p.min}–${p.max}/kg">
-          <div class="bar-segment bar-min" style="height:${minH}%;background:${CAT_COLORS[p.cat]}55"></div>
           <div class="bar-segment bar-range" style="height:${barH - minH}%;background:${CAT_COLORS[p.cat]}"></div>
+          <div class="bar-segment bar-min" style="height:${minH}%;background:${CAT_COLORS[p.cat]}55"></div>
         </div>
       </div>
       <span class="bar-label">${p.icon}</span>

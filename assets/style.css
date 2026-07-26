@@ -585,6 +585,21 @@ p{ margin: 0 0 1em; }
 .footer-links a{ color: var(--ink-soft); text-decoration: none; }
 .footer-links a:hover{ color: var(--green-dark); }
 
+.support-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border: 1px solid var(--amber);
+  border-radius: 999px;
+  background: var(--amber-tint);
+  color: var(--amber) !important;
+  font-weight: 600;
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+.support-link:hover { background: var(--amber); color: #fff !important; }
+
 /* ==========================================================================
    Responsive
    ========================================================================== */
@@ -615,4 +630,233 @@ p{ margin: 0 0 1em; }
 
 @media (prefers-reduced-motion: reduce){
   *{ scroll-behavior: auto !important; transition: none !important; }
+}
+
+/* ==========================================================================
+   Active state card highlight
+   ========================================================================== */
+.state-card.active{
+  border-color: var(--green-dark);
+  background: var(--green-tint);
+  box-shadow: 0 0 0 2px var(--green-dark);
+}
+
+/* ==========================================================================
+   Scrap price section
+   ========================================================================== */
+.prices-section{
+  padding: 72px 0;
+  background: var(--paper-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.price-disclaimer{
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  background: var(--amber-tint);
+  border: 1px solid #DEC9A0;
+  border-radius: var(--radius-s);
+  padding: 10px 14px;
+  margin-bottom: 28px;
+  max-width: 72ch;
+}
+.price-disclaimer svg{ flex-shrink: 0; margin-top: 1px; color: var(--amber); }
+.price-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 36px;
+}
+.price-card{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.price-icon{ font-size: 1.5rem; line-height: 1; }
+.price-mat{ font-size: 0.84rem; font-weight: 600; line-height: 1.3; }
+.price-range{
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+.price-unit{ font-size: 0.7rem; color: var(--ink-soft); }
+.price-bar-mini{
+  height: 4px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.price-bar-fill{ height: 100%; border-radius: 999px; transition: width 0.6s ease; }
+
+/* bar chart */
+.price-chart-wrap{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  padding: 24px;
+}
+.price-chart-title{
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--ink-soft);
+}
+.bar-chart{
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 140px;
+  padding-bottom: 8px;
+}
+.bar-group{
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+.bar-col{
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+.bar-stack{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: help;
+  border-radius: 3px 3px 0 0;
+  overflow: hidden;
+}
+.bar-segment{ width: 100%; transition: height 0.6s ease; }
+.bar-label{ font-size: 1rem; line-height: 1; }
+.chart-legend{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.legend-item{ display: flex; align-items: center; gap: 5px; }
+.legend-dot{ width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ==========================================================================
+   Submit form section
+   ========================================================================== */
+.submit-section{ padding: 72px 0; }
+.submit-grid{
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 56px;
+  align-items: flex-start;
+}
+.submit-copy h2{ font-size: 1.75rem; margin-bottom: 14px; }
+.submit-copy p{ color: var(--ink-soft); }
+.submit-notes{
+  margin: 18px 0 0;
+  padding-left: 20px;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+.submit-form-wrap{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  padding: 28px;
+}
+.form-row{ margin-bottom: 0; }
+.form-row.two-col{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-field{
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+.form-field label{
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.form-field label span[aria-hidden]{ color: var(--amber); }
+.form-field input,
+.form-field select,
+.form-field textarea{
+  font-family: var(--font-body);
+  font-size: 0.94rem;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: #fff;
+  color: var(--ink);
+  transition: border-color 0.15s ease;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus{
+  outline: none;
+  border-color: var(--green-dark);
+  box-shadow: 0 0 0 3px var(--green-tint);
+}
+.form-field textarea{ resize: vertical; min-height: 80px; }
+.field-hint{ font-size: 0.75rem; color: var(--ink-soft); }
+.field-error input,
+.field-error select,
+.field-error textarea{ border-color: #C0392B; }
+.error-msg{ font-size: 0.75rem; color: #C0392B; }
+
+/* Honeypot — visually hidden from humans */
+.hp-field{
+  position: absolute;
+  left: -9999px;
+  opacity: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.form-actions{
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.form-status{ font-size: 0.85rem; }
+.status-ok{ color: var(--green-dark); font-weight: 600; }
+.status-err{ color: #C0392B; }
+
+/* ==========================================================================
+   Contribute band (updated)
+   ========================================================================== */
+.contribute{ background: var(--green-dark); color: #fff; padding: 56px 0; }
+.contribute-grid{ display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+.contribute h2{ color: #fff; font-size: 1.6rem; margin-bottom: 8px; }
+.contribute p{ color: rgba(255,255,255,0.78); max-width: 52ch; margin: 0; }
+.contribute .btn-primary{ background: #fff; color: var(--green-dark); flex-shrink: 0; }
+.contribute .btn-primary:hover{ background: var(--amber-tint); color: var(--green-dark); }
+
+/* ==========================================================================
+   Responsive additions
+   ========================================================================== */
+@media (max-width: 880px){
+  .submit-grid{ grid-template-columns: 1fr; gap: 28px; }
+  .form-row.two-col{ grid-template-columns: 1fr; }
+  .price-grid{ grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+@media (max-width: 560px){
+  .price-chart-wrap{ padding: 16px; }
+  .bar-chart{ height: 100px; }
+  .bar-label{ font-size: 0.75rem; }
 }

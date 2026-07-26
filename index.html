@@ -6,11 +6,9 @@
 <title>RecyclerAtlas — Find real plastic &amp; waste recyclers in India</title>
 <meta name="description" content="A free, community-maintained directory of plastic and dry-waste recyclers across India, listed state by state. Not an official government service.">
 <meta name="theme-color" content="#1F6E5C">
-
 <meta property="og:title" content="RecyclerAtlas — Find real plastic &amp; waste recyclers in India">
 <meta property="og:description" content="A free, community-maintained directory of verified recyclers across India, listed state by state.">
 <meta property="og:type" content="website">
-
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,13 +30,18 @@
       </span>
       <span class="brand-name">RecyclerAtlas</span>
     </a>
-    <nav class="header-nav">
+    <nav class="header-nav" id="header-nav-mobile">
       <a href="#states">Browse states</a>
       <a href="#directory">Directory</a>
-      <a href="#contribute">Contribute</a>
-      <a class="github-link" href="https://github.com/" target="_blank" rel="noopener">
+      <a href="#prices">Scrap prices</a>
+      <a href="#submit">Add a recycler</a>
+      <a class="github-link" href="https://github.com/aravindk2604/recycler-atlas" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        <span>Source on GitHub</span>
+        <span>GitHub</span>
+      </a>
+      <a class="support-link" href="https://rzp.io/l/YOUR-LINK" target="_blank" rel="noopener">
+        <span>🪴</span>
+        <span>Support this project</span>
       </a>
     </nav>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="header-nav-mobile" aria-label="Open menu">
@@ -49,6 +52,7 @@
 
 <main id="main">
 
+  <!-- HERO -->
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div class="hero-copy">
@@ -78,6 +82,7 @@
     </div>
   </section>
 
+  <!-- HOW IT WORKS -->
   <section class="how-it-works">
     <div class="wrap how-grid">
       <div class="how-step">
@@ -98,6 +103,7 @@
     </div>
   </section>
 
+  <!-- STATE BROWSE -->
   <section class="states-section" id="states">
     <div class="wrap">
       <div class="section-head">
@@ -108,13 +114,13 @@
     </div>
   </section>
 
+  <!-- DIRECTORY -->
   <section class="directory-section" id="directory">
     <div class="wrap">
       <div class="section-head">
         <h2>Search the directory</h2>
         <p>Filter by state or material, or search by name / city / handle.</p>
       </div>
-
       <div class="filter-bar" role="search">
         <div class="filter-field search-field">
           <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M14 14L18 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -122,33 +128,123 @@
         </div>
         <div class="filter-field">
           <label for="stateSelect">State</label>
-          <select id="stateSelect">
-            <option value="">All states</option>
-          </select>
+          <select id="stateSelect"><option value="">All states</option></select>
         </div>
         <div class="filter-field">
           <label for="materialSelect">Accepts</label>
-          <select id="materialSelect">
-            <option value="">Any material</option>
-          </select>
+          <select id="materialSelect"><option value="">Any material</option></select>
         </div>
         <button class="btn btn-ghost btn-small" id="clearFilters" type="button">Clear</button>
       </div>
-
       <p class="results-meta" id="resultsMeta" aria-live="polite"></p>
-
       <div class="results-grid" id="resultsGrid"></div>
-      <p class="empty-state" id="emptyState" hidden>No recyclers match those filters yet. Try clearing a filter — or <a href="#contribute">add one you know</a>.</p>
+      <p class="empty-state" id="emptyState" hidden>No recyclers match those filters yet. Try clearing a filter — or <a href="#submit">add one you know</a>.</p>
     </div>
   </section>
 
+  <!-- SCRAP PRICE DASHBOARD -->
+  <section class="prices-section" id="prices">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Scrap market prices</h2>
+        <p>Indicative wholesale prices for common dry-waste categories across India. Use these as a reference when negotiating with your kabadiwala or recycler. Prices vary by city, grade and volume — always confirm directly.</p>
+      </div>
+      <div class="price-disclaimer">
+        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" width="16" height="16"><circle cx="10" cy="10" r="8.5" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5M10 6.5v.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        Prices are community-sourced estimates and updated manually. Not financial advice. Last updated: <span id="priceLastUpdated">July 2025</span>.
+      </div>
+      <div class="price-grid" id="priceGrid"></div>
+      <div class="price-chart-wrap">
+        <h3 class="price-chart-title">Price range by material (₹ per kg)</h3>
+        <div class="bar-chart" id="barChart" aria-label="Scrap price bar chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBMIT FORM -->
+  <section class="submit-section" id="submit">
+    <div class="wrap submit-grid">
+      <div class="submit-copy">
+        <h2>Add a recycler to the directory</h2>
+        <p>Know a genuine recycler, collector or kabadiwala who isn't listed yet? Submit their details below. Every submission is reviewed by a human before it goes live — we verify the contact details exist and the business is real.</p>
+        <ul class="submit-notes">
+          <li>Only submit recyclers/collectors operating in India</li>
+          <li>Do not submit personal addresses or private individuals</li>
+          <li>Submissions go to the maintainer for review — not published automatically</li>
+          <li>You'll get a confirmation email once reviewed</li>
+        </ul>
+      </div>
+      <div class="submit-form-wrap">
+        <form id="submitForm" novalidate>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="f-name">Recycler / organisation name <span aria-hidden="true">*</span></label>
+              <input type="text" id="f-name" name="name" required maxlength="120" autocomplete="off"
+                placeholder="e.g. Scrap Buddy or @scrapbuddy">
+              <span class="field-hint">Instagram handle (with @) or full business name</span>
+            </div>
+          </div>
+          <div class="form-row two-col">
+            <div class="form-field">
+              <label for="f-state">State <span aria-hidden="true">*</span></label>
+              <select id="f-state" name="state" required>
+                <option value="">Select a state</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="f-city">City / area</label>
+              <input type="text" id="f-city" name="city" maxlength="80" autocomplete="off" placeholder="e.g. Pune">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="f-accepts">What do they accept? <span aria-hidden="true">*</span></label>
+            <input type="text" id="f-accepts" name="accepts" required maxlength="200" autocomplete="off"
+              placeholder="e.g. Plastic bottles, E-waste, Cardboard">
+          </div>
+          <div class="form-row two-col">
+            <div class="form-field">
+              <label for="f-instagram">Instagram handle</label>
+              <input type="text" id="f-instagram" name="instagram" maxlength="60" autocomplete="off"
+                placeholder="@handle (without https://)">
+            </div>
+            <div class="form-field">
+              <label for="f-website">Website / Linktree</label>
+              <input type="url" id="f-website" name="website" maxlength="300" autocomplete="off"
+                placeholder="https://...">
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="f-phone">Phone / WhatsApp</label>
+            <input type="tel" id="f-phone" name="phone" maxlength="15" autocomplete="off"
+              placeholder="10-digit number">
+          </div>
+          <div class="form-field">
+            <label for="f-notes">Any other info</label>
+            <textarea id="f-notes" name="notes" maxlength="400" rows="3"
+              placeholder="Pick-up available? Working hours? Min quantity? Anything helpful."></textarea>
+          </div>
+          <!-- Honeypot — hidden from real users, bots fill it in -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="f-url">Leave this blank</label>
+            <input type="text" id="f-url" name="url" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">Submit for review</button>
+            <p class="form-status" id="formStatus" role="alert" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTRIBUTE VIA GITHUB -->
   <section class="contribute" id="contribute">
     <div class="wrap contribute-grid">
       <div>
-        <h2>Know a recycler who should be on this list?</h2>
-        <p>This directory lives in a public GitHub repository. Anyone can open a pull request to add, correct or remove a listing — no coding required, just edit one CSV file.</p>
+        <h2>Prefer GitHub? You can contribute directly.</h2>
+        <p>The full directory lives in a public repository. Open a pull request to contribute.</p>
       </div>
-      <a class="btn btn-primary" href="https://github.com/" target="_blank" rel="noopener">Suggest an addition on GitHub →</a>
+      <a class="btn btn-primary" href="https://github.com/aravindk2604/recycler-atlas" target="_blank" rel="noopener">Open on GitHub →</a>
     </div>
   </section>
 
@@ -156,10 +252,11 @@
 
 <footer class="site-footer">
   <div class="wrap footer-grid">
-    <p class="footer-disclaimer">⚠ Independent, volunteer-maintained directory. Not an official government website. Information is community-sourced and may be outdated — always verify with the recycler before sending waste. Before approaching specialised recyclers, consider giving dry waste to your local raddiwala first.</p>
+    <p class="footer-disclaimer">⚠ Independent, volunteer-maintained directory. Not an official government website. Information is community-sourced and may be outdated. Always verify with the recycler before sending waste. Before approaching specialised recyclers, consider giving dry waste to your local raddiwala first.</p>
     <div class="footer-links">
-      <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
-      <a href="#contribute">Contribute</a>
+      <a href="https://github.com/aravindk2604/recycler-atlas" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://rzp.io/l/YOUR-LINK" target="_blank" rel="noopener">🪴 Support</a>
+      <a href="#submit">Add a recycler</a>
       <a href="#top">Back to top</a>
     </div>
   </div>
